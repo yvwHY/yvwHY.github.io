@@ -10,7 +10,7 @@
   --media:     #f0efed;
   --ink:       #141414;
   --muted:     #6b6b6b;
-  --faint:     #9a9a98;
+  --faint:     #767676;
   --line:      #e6e5e2;
   --line-2:    #d9d8d4;
   --accent:    #141414;          /* neutral: ink is the accent */
@@ -140,9 +140,10 @@ p{ color:var(--ink); }
 .grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:clamp(20px,3vw,38px); }
 .card{ display:flex; flex-direction:column; }
 .card--feature{ grid-column:1 / -1; }
-.card__meta{ display:flex; align-items:center; gap:10px; margin-top:14px; }
+.card__meta{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
 .card__title{ font-family:var(--head); font-size:19px; font-weight:500; letter-spacing:-0.01em; }
 .card--feature .card__title{ font-size:24px; }
+.card__q{ font-family:var(--head); font-size:16.5px; line-height:1.35; color:var(--ink); margin:8px 0 0; max-width:44ch; }
 .card__desc{ color:var(--muted); margin:6px 0 10px; font-size:15px; max-width:52ch; }
 .card__foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; }
 .card__tech{ font-family:var(--mono); font-size:11.5px; color:var(--faint); }
@@ -302,3 +303,78 @@ html.lb-open .nav{ visibility:hidden; }
 .wall--2{ grid-template-columns:repeat(2,1fr); gap:10px; }
 .wall--2 .media{ aspect-ratio:4/3; }
 @media (max-width:760px){ .wall--2{ grid-template-columns:1fr; } }
+
+/* CV embedded in the contact section */
+.cv-embed{ margin-top:clamp(32px,5vw,56px); border:1px solid var(--line); }
+.cv-embed iframe{ display:block; width:100%; height:min(85vh,1000px); border:0; background:#fff; }
+
+/* ---------------- 2026-11-04: multi-page split (home / work / about) ---------------- */
+.nav__links a[aria-current="page"]{ color:var(--ink); border-bottom:1px solid var(--ink); padding-bottom:2px; }
+.page-top{ padding-top:clamp(40px,7vw,84px); padding-bottom:0; }
+.page-body{ padding-top:clamp(28px,4vw,48px); }
+.btn--ghost{ border-color:var(--line-2); color:var(--muted); }
+.btn--ghost:hover{ border-color:var(--ink); background:none; color:var(--ink); }
+.home-q{ padding-top:clamp(36px,6vw,72px); }
+.home-sel{ padding-top:0; }
+
+/* work: filters */
+.filters{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px; margin-top:clamp(24px,3.5vw,40px); padding-bottom:16px; border-bottom:1px solid var(--line); }
+.filters__tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.filters__view{ display:flex; gap:18px; }
+.tag-btn{ font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); background:none; border:1px solid var(--line-2); border-radius:999px; padding:5px 12px; cursor:pointer; transition:.15s; }
+.tag-btn sup{ font-size:9px; margin-left:3px; color:var(--faint); }
+.tag-btn:hover{ border-color:var(--ink); color:var(--ink); }
+.tag-btn[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:#fff; }
+.tag-btn[aria-pressed="true"] sup{ color:#bdbdbb; }
+.view-btn{ font-family:var(--mono); font-size:12px; color:var(--faint); background:none; border:0; padding:0; cursor:pointer; display:inline-flex; align-items:center; gap:7px; }
+.view-btn::before{ content:""; width:7px; height:7px; border-radius:50%; border:1px solid currentColor; }
+.view-btn[aria-pressed="true"]{ color:var(--ink); }
+.view-btn[aria-pressed="true"]::before{ background:var(--ink); border-color:var(--ink); }
+.filters__empty{ font-family:var(--mono); font-size:12.5px; color:var(--muted); }
+.work-grid .media{ aspect-ratio:3/2; }
+.work-grid .card[hidden], .qlist li[hidden]{ display:none; }
+.card__yr{ font-family:var(--mono); font-size:11.5px; color:var(--faint); }
+
+/* question list (home + work "by question") */
+.qlist{ list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+.qlist li{ border-bottom:1px solid var(--line); }
+.qlist a{ display:grid; grid-template-columns:72px minmax(0,1fr) 168px; gap:clamp(14px,3vw,36px); align-items:center; padding:clamp(16px,2.4vw,26px) 0; }
+.qlist__yr{ font-family:var(--mono); font-size:11.5px; color:var(--faint); align-self:start; padding-top:6px; }
+.qlist__q{ display:block; font-family:var(--head); font-size:clamp(18px,2.1vw,24px); line-height:1.3; letter-spacing:-0.01em; max-width:34ch; transition:color .15s; }
+.qlist__t{ display:block; font-family:var(--mono); font-size:11.5px; color:var(--muted); margin-top:8px; letter-spacing:.02em; }
+.qlist__img{ display:block; aspect-ratio:3/2; border-radius:8px; overflow:hidden; background:var(--media); }
+.qlist__img img{ width:100%; height:100%; object-fit:cover; transition:transform .3s ease; }
+.qlist a:hover .qlist__img img{ transform:scale(1.03); }
+.qlist a:hover .qlist__q{ color:var(--muted); }
+@media (max-width:760px){
+  .qlist a{ grid-template-columns:minmax(0,1fr) 96px; }
+  .qlist__yr{ grid-column:1 / -1; padding-top:0; }
+}
+
+/* next project (case pages) */
+.next{ border-top:1px solid var(--line); }
+.next a{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+.next__label{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--faint); }
+.next__q{ display:block; font-family:var(--head); font-size:clamp(20px,2.6vw,30px); line-height:1.25; letter-spacing:-0.015em; margin-top:10px; max-width:30ch; transition:color .15s; }
+.next__t{ display:block; font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:10px; }
+.next__arrow{ font-family:var(--mono); font-size:22px; }
+.next a:hover .next__q{ color:var(--muted); }
+.work-grid .card--feature.card--solo{ grid-column:auto; }
+.work-grid .card--feature.card--solo .media{ aspect-ratio:3/2 !important; }
+.section-head + .qlist{ border-top:0; }
+[hidden]{ display:none !important; }
+
+/* ---------------- 2026-11-04 review fixes: headings, touch targets, CV height ---------------- */
+h2.card__title{ margin:0; text-transform:none; color:var(--ink); line-height:1.3; }
+/* larger tap area, same look: an invisible box around small controls (44px tall) */
+.tag-btn, .view-btn, .nav__links a, .card__foot .link, .foot a, .figcap .link{ position:relative; }
+.tag-btn::after{ content:""; position:absolute; inset:-8px -4px; }
+.view-btn::after{ content:""; position:absolute; inset:-14px -8px; }
+.nav__links a::after{ content:""; position:absolute; inset:-11px -10px; }
+.card__foot .link::after, .figcap .link::after{ content:""; position:absolute; inset:-12px -6px; }
+.foot a::after{ content:""; position:absolute; inset:-12px -8px; }
+.nav__toggle{ min-height:44px; min-width:44px; }
+@media (max-width:760px){ .nav__links.open a{ padding-block:6px; } }
+/* CV grows to its full height (set by main.js) so the page has one scroll, not two */
+.cv-embed iframe.is-fit{ height:auto; overflow:hidden; }
+.card__role{ font-family:var(--mono); font-size:11.5px; color:var(--muted); margin:0 0 10px; letter-spacing:.02em; }

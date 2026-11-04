@@ -139,3 +139,108 @@
     x0 = null;
   }, { passive: true });
 })();
+
+/* ---------------------------------------------------------------
+   work page — tag filter (counts from data-tags) + view toggle
+   --------------------------------------------------------------- */
+(function () {
+  var tagBox = document.getElementById('tags');
+  var grid = document.getElementById('view-grid');
+  var qs = document.getElementById('view-questions');
+  if (!tagBox || !grid || !qs) return;
+
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-tags]'));
+  var rows = Array.prototype.slice.call(qs.querySelectorAll('[data-tags]'));
+  var empty = document.getElementById('empty');
+  var order = ['wearable', 'sound', 'hardware', 'interface', 'fashion', 'web', 'performance', 'ai'];
+  var labels = { ai: 'AI' };
+  var active = 'all';
+  var view = 'grid';
+
+  function tagsOf(el) { return el.getAttribute('data-tags').split(/\s+/); }
+
+  var counts = {};
+  cards.forEach(function (c) { tagsOf(c).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+
+  function button(key, label, n) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tag-btn';
+    b.setAttribute('data-tag', key);
+    b.setAttribute('aria-pressed', key === active ? 'true' : 'false');
+    b.innerHTML = label + '<sup>' + n + '</sup>';
+    tagBox.appendChild(b);
+  }
+  button('all', 'All', cards.length);
+  order.forEach(function (t) { if (counts[t]) button(t, labels[t] || t, counts[t]); });
+
+  function apply() {
+    var match = function (el) { return active === 'all' || tagsOf(el).indexOf(active) !== -1; };
+    cards.forEach(function (c) { c.hidden = !match(c); });
+    var shown = 0;
+    rows.forEach(function (r) { r.hidden = !match(r); if (!r.hidden) shown++; });
+    grid.hidden = view !== 'grid';
+    qs.hidden = view !== 'questions';
+    if (empty) empty.hidden = !(view === 'questions' && shown === 0);
+    // keep the full-width feature card only when it leads an unfiltered grid
+    var feature = grid.querySelector('.card--feature');
+    if (feature) feature.classList.toggle('card--solo', active !== 'all');
+  }
+
+  tagBox.addEventListener('click', function (e) {
+    var b = e.target.closest('.tag-btn');
+    if (!b) return;
+    active = b.getAttribute('data-tag');
+    tagBox.querySelectorAll('.tag-btn').forEach(function (x) {
+      x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+    });
+    apply();
+  });
+
+  document.querySelectorAll('.view-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      view = b.getAttribute('data-view');
+      document.querySelectorAll('.view-btn').forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      apply();
+    });
+  });
+
+  apply();
+})();
+
+/* ---------------------------------------------------------------
+   about page — size the embedded CV to its content (no inner scroll)
+   --------------------------------------------------------------- */
+(function () {
+  var f = document.querySelector('.cv-embed iframe');
+  if (!f) return;
+  function fit() {
+    try {
+      var d = f.contentDocument;
+      if (!d || !d.body) return;
+      f.style.height = '0px';
+      f.style.height = d.documentElement.scrollHeight + 'px';
+      f.classList.add('is-fit');
+      f.setAttribute('scrolling', 'no');
+    } catch (e) { /* cross-origin or not ready — keep the fixed-height fallback */ }
+  }
+  f.addEventListener('load', function () {
+    fit();
+    // fonts in the CV can change its height after load
+    if (f.contentDocument && f.contentDocument.fonts) f.contentDocument.fonts.ready.then(fit);
+  });
+  var t;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
+})();
+
+/* ---------------------------------------------------------------
+   home — old one-page anchors (#work, #about, #cv) moved to their own pages
+   --------------------------------------------------------------- */
+(function () {
+  if (!document.querySelector('.home-q')) return;
+  var map = { '#work': 'work.html', '#about': 'about.html', '#cv': 'about.html#cv' };
+  var to = map[window.location.hash];
+  if (to) window.location.replace(to);
+})();

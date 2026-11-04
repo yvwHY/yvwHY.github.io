@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Work — Yu-Ting Liao</title>
+<meta name="description" content="Projects by Yu-Ting Liao — wearables, embodied sound, hardware and real-time AI." />
+<meta property="og:title" content="Work — Yu-Ting Liao" />
+<meta property="og:description" content="Projects by Yu-Ting Liao — wearables, embodied sound, hardware and real-time AI." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://yvwhy.github.io/media/sc-key.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=20261104d" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="nav__brand" href="index.html">YU-TING&nbsp;LIAO</a>
+    <button class="nav__toggle" aria-label="Menu" aria-expanded="false">menu</button>
+    <nav class="nav__links" id="menu">
+      <a href="work.html" aria-current="page">work</a>
+      <a href="solo-choir.html">solo choir</a>
+      <a href="about.html">about</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-top">
+    <div class="wrap">
+      <h1 class="hero__statement reveal">Work</h1>
+      <div class="filters reveal" role="toolbar" aria-label="Filter projects">
+        <div class="filters__tags" id="tags"><!-- built by main.js from data-tags --></div>
+        <div class="filters__view" role="radiogroup" aria-label="View">
+          <button type="button" class="view-btn" data-view="grid" aria-pressed="true">by project</button>
+          <button type="button" class="view-btn" data-view="questions" aria-pressed="false">by question</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap">
+
+      <!-- VIEW: by project -->
+      <div class="grid work-grid" id="view-grid">
+
+        <article class="card card--feature" data-tags="wearable sound hardware ai">
+          <a class="media" href="solo-choir.html" aria-label="Solo Choir — view case study" style="aspect-ratio:2/1;">
+            <img src="media/sc-install.jpg" style="object-position:center 55%;" alt="Solo Choir installed at the degree show: head model, boom microphone and laptop reading SING, lit in the dark" loading="lazy" />
+          </a>
+          <div class="card__meta"><h2 class="card__title">Solo Choir</h2><span class="card__yr">2026</span><span class="tag">MA final project</span></div>
+          <p class="card__q">What would it take to sing every part myself?</p>
+          <p class="card__desc">A vocal instrument that turns one singer into a choir. Sing, and it answers with soprano, alto, tenor and bass, generated live by neural voice models on a laptop CPU. A tabletop instrument with two wearable prototypes, a bone-conduction headband and an exciter collar, for feeling the harmony in the body.</p>
+          <div class="card__foot">
+            <span class="card__tech">neural voice conversion · real-time on CPU · four horn speakers · bone conduction · surface exciters</span>
+            <a class="link" href="solo-choir.html">view case study →</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="wearable hardware ai">
+          <a class="media" href="bonnet.html" aria-label="The Bonnet — view case study">
+            <img src="media/tb-hood.jpg" style="object-position:center 12%;" alt="The Bonnet on a head form, white paper brim with a fabric veil gathered beneath" loading="lazy" />
+          </a>
+          <div class="card__meta"><h2 class="card__title">The Bonnet</h2><span class="card__yr">2025</span></div>
+          <p class="card__q">How might we protect our biometric data through what we wear?</p>
+          <p class="card__desc">An anti-surveillance headpiece. A custom-trained YOLOv8 model spots a CCTV camera and a servo drops a fabric veil over the face — reclaiming the gaze.</p>
+          <div class="card__foot">
+            <span class="card__tech">YOLOv8 · Arduino · servo</span>
+            <a class="link" href="bonnet.html">view case study →</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="interface fashion ai">
+          <a class="media" href="fabri-form.html" aria-label="Fabri-Form — view case study">
+            <img src="media/ff-ui.jpg" style="object-position:left top;" alt="Fabri-Form interface: a sketch panel, an exploded view of pattern pieces, and parameter controls" loading="lazy" />
+          </a>
+          <div class="card__meta"><h2 class="card__title">Fabri-Form</h2><span class="card__yr">2026</span></div>
+          <p class="card__desc">A translation tool between sketch and pattern. A multimodal LLM reads a hand-drawn sketch and fills a bounded parameter schema, then the browser draws a printable 1:1 block. Six sliders let the designer overrule every inference.</p>
+          <div class="card__foot">
+            <span class="card__tech">multimodal LLM · Anthropic API · SVG</span>
+            <a class="link" href="fabri-form.html">view case study →</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="wearable hardware">
+          <a class="media" href="gesture-float.html" aria-label="Gesture-Float — view case study">
+            <img src="media/gf-room.jpg" style="object-position:center 40%;" alt="A person in a white studio raising an arm, steering the balloon unit floating across the room" loading="lazy" />
+          </a>
+          <div class="card__meta"><h2 class="card__title">Gesture-Float</h2><span class="card__yr">2026</span></div>
+          <p class="card__q">What if the controller stopped being a thing you hold and became something you wear?</p>
+          <p class="card__desc">A wireless interactive flying unit with embodied control — an arm-mounted Pico W streams arm pitch and roll over Wi-Fi to a helium balloon unit, on hand-soldered circuits.</p>
+          <div class="card__foot">
+            <span class="card__tech">Pico W · UDP · PCB · soldering</span>
+            <a class="link" href="gesture-float.html">view case study →</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="sound ai">
+          <a class="media" href="https://vimeo.com/1186539306" target="_blank" rel="noopener" aria-label="Choir of Three (and One) — watch on Vimeo">
+            <img src="media/co3-hero.jpg" alt="Choir of Three (and One) interface: four staves, soprano, alto, tenor (you) and bass, with the AI parts drawn as lines of notes" loading="lazy" />
+          </a>
+          <div class="card__meta"><h2 class="card__title">Choir of Three (and One)</h2><span class="card__yr">2026</span></div>
+          <p class="card__desc">A DDSP model trained on ~10 minutes of my own singing sings three parts of a Bach chorale; the AI yields to silence when I hold my own part.</p>
+          <div class="card__foot">
+            <span class="card__tech">DDSP · Tone.js · p5.js</span>
+            <span style="display:flex; gap:14px;">
+              <a class="link" href="https://vimeo.com/1186539306" target="_blank" rel="noopener">↗ video</a>
+              <a class="link" href="https://github.com/yvwHY/ChoirofThree_andOne" target="_blank" rel="noopener">↗ github</a>
+            </span>
+          </div>
+        </article>
+
+        <article class="card" data-tags="web ai">
+          <a class="media" href="https://infolution.vercel.app" target="_blank" rel="noopener" aria-label="Infolution — open the live site">
+            <img src="media/infolution.jpg" alt="Infolution landing screen: the experiment universe on the left, the logotype and start buttons on the right" loading="lazy" />
+          </a>
+          <div class="card__meta"><h2 class="card__title">Infolution</h2></div>
+          <p class="card__desc">A live platform asking how the form and meaning of information evolve online — uploaded images mutate through AI into branching 3D information trees. 72 participant interactions studied.</p>
+          <p class="card__role">Group project. My part was the visual design.</p>
+          <div class="card__foot">
+            <span class="card__tech">React · Three.js · generative AI</span>
+            <a class="link" href="https://infolution.vercel.app" target="_blank" rel="noopener">↗ live</a>
+          </div>
+        </article>
+
+        <article class="card" data-tags="performance fashion ai">
+          <a class="media" href="https://vimeo.com/1146418969" target="_blank" rel="noopener" aria-label="Draping Duet — watch on Vimeo">
+            <img src="media/dd-studio.jpg" alt="Draping Duet in a dark studio: a laptop running TouchDesigner, the draped cloth turned into flowing AI-generated silk on screen, raw calico hanging in the foreground" loading="lazy" />
+          </a>
+          <div class="card__meta"><h2 class="card__title">Draping Duet</h2></div>
+          <p class="card__desc">A real-time audiovisual installation reframing fashion draping as choreography — StreamDiffusion turns the atelier into flowing silk while a mic amplifies the ASMR friction of the cloth.</p>
+          <div class="card__foot">
+            <span class="card__tech">StreamDiffusion · TouchDesigner · OBS</span>
+            <a class="link" href="https://vimeo.com/1146418969" target="_blank" rel="noopener">↗ video</a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- VIEW: by question -->
+      <ol class="qlist" id="view-questions" hidden>
+        <li data-tags="wearable sound hardware ai"><a href="solo-choir.html">
+          <span class="qlist__yr">2026</span>
+          <span class="qlist__body"><span class="qlist__q">What would it take to sing every part myself?</span><span class="qlist__t">Solo Choir · MA final project</span></span>
+          <span class="qlist__img"><img src="media/sc-install.jpg" alt="" loading="lazy" /></span>
+        </a></li>
+        <li data-tags="wearable hardware"><a href="gesture-float.html">
+          <span class="qlist__yr">2026</span>
+          <span class="qlist__body"><span class="qlist__q">What if the controller stopped being a thing you hold and became something you wear?</span><span class="qlist__t">Gesture-Float</span></span>
+          <span class="qlist__img"><img src="media/gf-room.jpg" alt="" loading="lazy" /></span>
+        </a></li>
+        <li data-tags="interface fashion ai"><a href="fabri-form.html">
+          <span class="qlist__yr">2026</span>
+          <span class="qlist__body"><span class="qlist__q">A translation tool between a sketch and a pattern.</span><span class="qlist__t">Fabri-Form</span></span>
+          <span class="qlist__img"><img src="media/ff-ui.jpg" alt="" loading="lazy" /></span>
+        </a></li>
+        <li data-tags="wearable hardware ai"><a href="bonnet.html">
+          <span class="qlist__yr">2025</span>
+          <span class="qlist__body"><span class="qlist__q">How might we protect our biometric data through what we wear?</span><span class="qlist__t">The Bonnet</span></span>
+          <span class="qlist__img"><img src="media/tb-hood.jpg" alt="" loading="lazy" /></span>
+        </a></li>
+      </ol>
+      <p class="filters__empty" id="empty" hidden>No case study with a written question in this category yet. Switch to <em>by project</em> to see everything.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="foot__note">© 2026 Yu-Ting Liao — the body as an interface</span>
+    <span style="display:flex; gap:24px;">
+      <a href="mailto:yvw.liao@gmail.com">email</a>
+      <a href="https://github.com/yvwHY" target="_blank" rel="noopener">github</a>
+      <a href="https://instagram.com/hyliao_" target="_blank" rel="noopener">instagram</a>
+    </span>
+  </div>
+</footer>
+
+<script src="main.js?v=20261104d"></script>
+</body>
+</html>
