@@ -66,8 +66,8 @@
       <div class="block reveal">
         <div class="block__body">
           <span class="num">01 — the instrument</span>
-          <h3>A table, four speakers, a head, a microphone. One shell, four ways to sing with it.</h3>
-          <p class="prose">Four 3D-printed horn speakers stand around a head model, each carrying one voice. A boom microphone with a physical button faces the singer. A laptop runs everything on CPU, with no GPU and no cloud. The performer switches between four modes with a single key, with no gap in the sound.</p>
+          <h3>A table, four speakers, a head, a microphone.</h3>
+          <p class="prose">Four 3D-printed horn speakers stand around a head model, each carrying one voice. A boom microphone with a physical button faces the singer. A laptop runs everything on CPU, with no GPU and no cloud. The performer switches between four modes with a single key.</p>
           <ul class="modes">
             <li><span class="k">1</span><span class="n">Respond</span><span>sing a phrase, stop or press the button, and the choir answers with the phrase in four parts</span></li>
             <li><span class="k">2</span><span class="n">Live</span><span>the harmony follows you as you sing, from a pre-rendered bank of sung notes, no model in the loop</span></li>
@@ -112,7 +112,7 @@
           <h3>Two worn prototypes that let the harmony be felt on the body.</h3>
           <p class="prose"><strong>Bone-conduction headband.</strong> A hand-bent brass rod with printed clamps and one bone-conduction driver on each side. It seats a harmony part on the skull while both ears stay open, so you still hear your own real voice and the room.</p>
           <p class="prose" style="margin-top:14px;"><strong>Exciter collar.</strong> A dog-bone form in a 3D-printed auxetic lattice, a solid disc under each surface exciter, one U-shaped brass tube across, wound over in paper fibre. It hangs in the hollow between neck and shoulder, not against the throat. Bystanders hear it, the wearer hears it, and the wearer feels the chord as vibration.</p>
-          <p class="prose" style="margin-top:14px;">Both were shown next to the table, on the head model, as the embodied direction of the same instrument.</p>
+          <p class="prose" style="margin-top:14px;">Both were shown next to the table, on the head model.</p>
           <div class="tag-row">
             <span class="tag">bone conduction</span><span class="tag">surface exciter</span><span class="tag">auxetic lattice · PLA</span><span class="tag">brass rod</span><span class="tag">paper fibre</span>
           </div>
@@ -128,9 +128,9 @@
         <div class="block__body">
           <span class="num">03 — the making</span>
           <h3>Printed, soldered, wound and modelled by hand.</h3>
-          <p class="prose">Every sounding part is built rather than bought. Four printed horn speakers with LED strips. Two hand-soldered amplifier units, each a LiPo cell, a charger, a boost converter and a PAM8403 amplifier around a Raspberry Pi Pico. Every unit shares one JST connector, so any speaker, headband or collar plugs into any amplifier. The microphone shell is the third printed version.</p>
+          <p class="prose">Four printed horn speakers with LED strips. Two hand-soldered amplifier units, each a LiPo cell, a charger, a boost converter and a PAM8403 amplifier around a Raspberry Pi Pico. Every unit shares one JST connector, so any speaker, headband or collar plugs into any amplifier. The microphone shell is the third printed version.</p>
           <p class="prose" style="margin-top:14px;">The collar and headband were modelled in Fusion 360 on a body model, and an auxetic test coupon was printed before the full form was committed. The button talks to the laptop over Bluetooth with no pairing step, with a wired fallback.</p>
-          <p class="prose" style="margin-top:14px;"><strong>Method.</strong> The ear decides, measurement guards against regression. Every change was judged by blind, level-matched listening, and the dead ends are kept in a registry inside the repo. One example: two 8-singer models were trained for thicker harmony, but blind listening could not tell them from detuned copies of one voice, so the copies shipped and the models did not.</p>
+          <p class="prose" style="margin-top:14px;"><strong>Method.</strong> Every change was judged by blind, level-matched listening, and the dead ends are kept in a registry inside the repo. One example: two 8-singer models were trained for thicker harmony, but blind listening could not tell them from detuned copies of one voice, so the copies shipped and the models did not.</p>
           <div class="tag-row">
             <span class="tag">3D-printed horns</span><span class="tag">PAM8403 · LiPo</span><span class="tag">Raspberry Pi Pico</span><span class="tag">Fusion 360</span><span class="tag">blind listening</span>
           </div>
@@ -142,7 +142,7 @@
       </div>
 
       <div style="margin-top:clamp(32px,5vw,56px);" class="reveal">
-        <p class="kicker" style="margin-bottom:12px;">seven months of making — bench tests · training · the build</p>
+        <p class="kicker" style="margin-bottom:12px;">making — bench tests · training · the build</p>
         <div class="wall">
           <span class="media"><img src="media/sc-speakers.jpg" alt="Four printed horn speakers wired to their amplifier units" loading="lazy" /></span>
           <span class="media"><img src="media/sc-process.jpg" alt="A hand-soldered amplifier unit with battery, charger, boost converter and audio jack" loading="lazy" /></span>
@@ -158,11 +158,11 @@
   <!-- 04 — RESEARCH -->
   <section id="research" style="background:var(--bg-soft);">
     <div class="wrap">
-      <div class="section-head reveal"><h2>04 — research &amp; honesty</h2><span class="kicker">where it stands</span></div>
+      <div class="section-head reveal"><h2>04 — research</h2><span class="kicker">where it stands</span></div>
       <div class="cols">
         <div class="reveal">
           <p class="lead">The claim is the <span class="dim">integration</span>: one singer, four distinct singing voices answering in real time on a laptop, with the harmony delivered to the body as well as the room.</p>
-          <p class="prose" style="margin-top:20px;">Each ingredient has prior art: real-time harmonisers, one-singer instruments, neural voice conversion, wearable sound. What is new is putting them in one instrument that a visitor can use within seconds, and extending it onto the body. The embodied claim, that feeling a part helps you learn it, is a hypothesis I have not yet tested.</p>
+          <p class="prose" style="margin-top:20px;">Each ingredient has prior art: real-time harmonisers, one-singer instruments, neural voice conversion, wearable sound. Solo Choir combines real-time vocal harmony with a tabletop instrument and two wearable audio prototypes. The headband and collar explore different ways of delivering harmony to the body. I have not yet tested whether either helps singers learn a harmony part.</p>
         </div>
         <div class="reveal">
           <ul class="facts">
@@ -185,7 +185,7 @@
         <span class="media"><img src="media/sc-show-1.jpg" alt="A visitor singing into the boom microphone at the Solo Choir table" loading="lazy" /></span>
         <span class="media"><img src="media/sc-show-2.jpg" alt="Yu-Ting Liao showing a visitor the wearables on the head model" loading="lazy" /></span>
       </div>
-      <p class="figcap reveal">visitors sang, talked, and were answered. Three days at one table.</p>
+      <p class="figcap reveal">shown 27–29 Aug 2026</p>
     </div>
   </section>
 

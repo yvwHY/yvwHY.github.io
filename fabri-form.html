@@ -36,7 +36,7 @@
     <div class="wrap">
       <p class="kicker reveal">Practice-based research · MA Computational Arts · Goldsmiths · 2026</p>
       <h1 class="hero__statement reveal">Fabri-Form</h1>
-      <p class="lead reveal" style="margin-top:18px; max-width:40ch;">A translation tool between <strong>a sketch and a pattern</strong>. Draw a garment by hand; a multimodal model fills in seven bounded parameters; the browser draws a printable 1:1 block. Six sliders let you overrule every inference it made.</p>
+      <p class="lead reveal" style="margin-top:18px; max-width:40ch;">Fabri-Form is a browser-based tool that generates a printable garment pattern from a hand-drawn sketch. A multimodal model estimates six garment parameters and a short explanation, which the user can adjust through six controls. The browser then draws the pattern using a simplified drafting method based on Aldrich's metric blocks.</p>
       <div class="hero__media reveal">
         <span class="media">
           <iframe src="https://player.vimeo.com/video/1186248027?app_id=122963&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Fabri-Form — video"></iframe>
@@ -54,9 +54,9 @@
           <cite>a senior Taipei-based pattern cutter, interviewed April 2026</cite>
         </blockquote>
         <div class="reveal">
-          <p class="prose">The whole project is built around that sentence. Garment making has split into two halves that no longer talk: industrial production on one side — fast, precise, de-skilled — and gate-kept couture handcraft on the other. The middle ground, where a designer thinks <em>through</em> a pattern, is disappearing.</p>
-          <p class="prose" style="margin-top:14px;">Pressed on whether a tool like this actually serves the craft it claims to honour, the same cutter answered with a paradox: a system that compensates for dwindling expertise also accelerates that dwindling. It <strong>"strips away the profession itself."</strong> I built with that in view rather than against it.</p>
-          <p class="prose" style="margin-top:14px;">The interview also moved the addressee. I had imagined a tool for pattern cutters, building on a Taipei internship — something to help senior makers externalise their 3D thinking. That tool would have served only one end of a broken line.</p>
+          <p class="prose">The project started from that sentence. In the cutter's view, garment making has split into fast industrial production and gate-kept couture handcraft, with less room for designers who think <em>through</em> a pattern.</p>
+          <p class="prose" style="margin-top:14px;">Pressed on whether a tool like this actually serves the craft it claims to honour, the same cutter answered with a paradox: a system that compensates for dwindling expertise also accelerates that dwindling. It <strong>"strips away the profession itself."</strong></p>
+          <p class="prose" style="margin-top:14px;">The interview also changed who the tool is for. I had imagined a tool for pattern cutters, building on a Taipei internship, to help senior makers externalise their 3D thinking. The current tool is for designers.</p>
         </div>
       </div>
     </div>
@@ -69,15 +69,15 @@
 
       <div class="flow reveal">
         <div class="flow__step"><div class="k">input</div><div class="n">A drawn sketch</div><div class="d">photographed or uploaded, however rough</div></div>
-        <div class="flow__step"><div class="k">inference</div><div class="n">Multimodal model</div><div class="d">fills a seven-field form, nothing freer</div></div>
+        <div class="flow__step"><div class="k">inference</div><div class="n">Multimodal model</div><div class="d">fills a fixed seven-field form</div></div>
         <div class="flow__step"><div class="k">override</div><div class="n">Six sliders</div><div class="d">every inferred value is yours to change</div></div>
         <div class="flow__step"><div class="k">output</div><div class="n">1:1 block</div><div class="d">three pieces, printable, seams matching</div></div>
       </div>
 
       <div class="block reveal" style="margin-top:clamp(36px,5vw,64px);">
         <div class="block__body">
-          <h3>The geometry is a pattern cutter's, not a model's.</h3>
-          <p class="prose">Pattern generation runs entirely in the browser. The drafting is a simplified derivation of <strong>Aldrich's metric block-cutting system</strong> — half-chest, armhole depth, neck width and sleeve cap height computed from a handful of body measurements by Aldrich's proportional logic, then drawn as cubic Bézier curves. The model never draws anything. It only supplies numbers, and the numbers go into a method that predates it.</p>
+          <h3>The pattern geometry comes from Aldrich's blocks.</h3>
+          <p class="prose">Pattern generation runs entirely in the browser. The drafting is a simplified derivation of <strong>Aldrich's metric block-cutting system</strong> — half-chest, armhole depth, neck width and sleeve cap height computed from a handful of body measurements by Aldrich's proportional logic, then drawn as cubic Bézier curves. The model never draws anything. It only supplies numbers.</p>
           <p class="prose" style="margin-top:14px;">The output is three pieces — front, back, and a sleeve cut twice — viewable as a flat pattern, as a cut layout for estimating fabric, or as an exploded assembly diagram with the seam correspondences drawn in.</p>
           <div class="specs">
             <div class="spec"><div class="spec__n">7</div><div class="spec__l">inferred fields</div></div>
@@ -112,18 +112,18 @@
       <div class="section-head reveal"><h2>02 — the prompt is a form</h2><span class="kicker">what the model is allowed to say</span></div>
       <div class="cols">
         <div class="reveal">
-          <p class="lead">The model is not invited to interpret. <span class="dim">It is asked to fill in a form.</span></p>
+          <p class="lead">The model fills in a form.</p>
           <p class="prose" style="margin-top:22px;">The browser sends the sketch to a small Python proxy as a base64 image inside a deliberately restrictive prompt. Instead of letting the model describe the garment in prose, the prompt specifies a JSON schema with seven fields — neckline style, neck depth, body length, sleeve length, ease, shoulder width, and one sentence of reasoning — and every numeric field carries an explicit minimum and maximum.</p>
         </div>
         <div class="reveal">
-          <p class="prose">That constraint is the argument. What Tocchetti and colleagues call <em>transparent guidance</em> is made literal here: six sliders expose every parameter the model inferred, and the designer can overrule any of them. <strong>Authorship stays with the person, not the inference.</strong></p>
-          <p class="prose" style="margin-top:14px;">The proxy itself is thin — it keeps the API key server-side, adds the CORS headers the endpoint does not provide, and answers a health check. Read another way, it is the file that names what the project does: <strong>it stands in for an absent figure, the pattern cutter, without becoming that figure.</strong></p>
+          <p class="prose">Following what Tocchetti and colleagues call <em>transparent guidance</em>, six sliders expose every parameter the model inferred. Users can review and adjust the inferred values.</p>
+          <p class="prose" style="margin-top:14px;">The proxy itself is thin — it keeps the API key server-side, adds the CORS headers the endpoint does not provide, and answers a health check.</p>
         </div>
       </div>
 
       <div style="margin-top:clamp(32px,5vw,56px);" class="reveal">
         <span class="media media--contain" style="aspect-ratio:1076/312;"><img src="media/ff-prompt.jpg" alt="The prompt source: a JSON schema listing neckline, neck depth, body length, sleeve length, ease, shoulder width and reasoning, each with explicit bounds" loading="lazy" /></span>
-        <p class="figcap">the prompt itself — seven fields, each with a floor and a ceiling. A schema, not an invitation</p>
+        <p class="figcap">the prompt itself — seven fields, with a minimum and maximum on every numeric one</p>
       </div>
     </div>
   </section>
@@ -135,35 +135,34 @@
       <div class="cols reveal">
         <div>
           <span class="num">the first</span>
-          <h3 style="font-family:var(--head); font-size:clamp(21px,2.6vw,30px); line-height:1.22; font-weight:500; letter-spacing:-0.02em; margin:12px 0 14px;">The bug was in the translations I had assumed were mechanical.</h3>
-          <p class="prose">Early on the model read a sketch correctly and returned a crew neckline. The drawing came out with a V-neck. The fault was downstream — a default in the slider state was overriding the parsed value — and tracking it down was easy. What it left behind was not.</p>
+          <h3 style="font-family:var(--head); font-size:clamp(21px,2.6vw,30px); line-height:1.22; font-weight:500; letter-spacing:-0.02em; margin:12px 0 14px;">The bug was in a step I had assumed was simple.</h3>
+          <p class="prose">Early on the model read a sketch correctly and returned a crew neckline. The drawing came out with a V-neck. The fault was downstream — a default in the slider state was overriding the parsed value.</p>
         </div>
         <div>
-          <p class="prose">I had been describing the pipeline as one translation, sketch to pattern. It is four: sketch to JSON, JSON to state, state to SVG, SVG to printed paper. The failure was not in the inference, which is the part everyone watches. <strong>It was in a handover I had assumed was plumbing.</strong></p>
+          <p class="prose">I had been describing the pipeline as one translation, sketch to pattern. It is four steps, sketch to JSON, JSON to state, state to SVG, and SVG to printed paper. The bug was in the JSON-to-state step, not in the model's inference.</p>
         </div>
       </div>
 
       <div style="margin-top:clamp(28px,4vw,44px);" class="reveal">
         <div class="flow">
-          <div class="flow__step"><div class="k">one</div><div class="n">Sketch → JSON</div><div class="d">the part everybody watches</div></div>
+          <div class="flow__step"><div class="k">one</div><div class="n">Sketch → JSON</div><div class="d">model inference</div></div>
           <div class="flow__step"><div class="k">two</div><div class="n">JSON → state</div><div class="d">where the bug actually was</div></div>
-          <div class="flow__step"><div class="k">three</div><div class="n">State → SVG</div><div class="d">assumed to be plumbing</div></div>
-          <div class="flow__step"><div class="k">four</div><div class="n">SVG → paper</div><div class="d">assumed to be plumbing</div></div>
+          <div class="flow__step"><div class="k">three</div><div class="n">State → SVG</div><div class="d">drawing in the browser</div></div>
+          <div class="flow__step"><div class="k">four</div><div class="n">SVG → paper</div><div class="d">printing at 1:1</div></div>
         </div>
-        <p class="figcap">one arc, four translations — the fragile one was not the first</p>
+        <p class="figcap">the four steps — the bug was in the second</p>
       </div>
 
       <div class="block block--flip reveal" style="margin-top:clamp(36px,5vw,64px);">
         <div class="block__body">
           <span class="num">the second</span>
-          <h3>The fallback is the more honest version of the question.</h3>
+          <h3>A local fallback.</h3>
           <p class="prose">The proxy ran on localhost during development. Once the front end was hosted, the browser could no longer reach it, and moving to a public host brought cold starts and timeouts with it. So I built a local fallback: if the proxy is unreachable, the interface offers preset sketches and a pixel-level heuristic that runs entirely in the browser.</p>
-          <p class="prose" style="margin-top:14px;">That is not graceful degradation. <strong>The cutter the proxy stands in for is, in real life, frequently unreachable.</strong> The offline mode says what the project is about more plainly than the online one does.</p>
         </div>
         <div class="block__media">
           <span class="media media--contain" style="aspect-ratio:712/232;"><img src="media/ff-online.jpg" alt="The interface status bar reading: API, proxy online, multimodal LLM, with a green indicator" loading="lazy" /></span>
           <span class="media media--contain" style="margin-top:10px; aspect-ratio:704/234;"><img src="media/ff-offline.jpg" alt="The same status bar reading: API, proxy offline, preset mode, with a red indicator" loading="lazy" /></span>
-          <p class="figcap">reachable, and not — the two states the interface will admit to</p>
+          <p class="figcap">the online and offline states of the interface</p>
         </div>
       </div>
     </div>
@@ -175,10 +174,8 @@
       <div class="block block--flip reveal">
         <div class="block__body">
           <span class="num">04 — where it stops</span>
-          <h3>Stage 01 ends at paper. That is a decision, not a shortfall.</h3>
-          <p class="prose">The pattern prints at 1:1, the seams line up, the geometry holds. It does not land on cloth, and that is the boundary the project chose. A separate bench exercise — driving a pan-tilt laser to draw simple shapes — sits beside the work as the seed of Stage 02.</p>
-          <p class="prose" style="margin-top:14px;">Before a line can be projected onto fabric, the translation it encodes has to be shown to hold. <strong>The software stage is not a prototype of the hardware stage; it is its precondition.</strong> Moving to cloth before the translation is honest would be exactly the automation this project refuses.</p>
-          <p class="prose" style="margin-top:14px;">What Stage 01 demonstrates is narrow: that the middle ground between sketch and pattern can be inhabited on screen — and that the most fragile translations were not the model's, but mine.</p>
+          <h3>Stage 01 ends at paper.</h3>
+          <p class="prose">The current version produces paper patterns at 1:1 scale. I have not yet used them to cut and sew a garment, so fit and construction still need to be tested. A separate bench exercise — driving a pan-tilt laser to draw simple shapes — sits beside the work as the seed of Stage 02.</p>
         </div>
         <div class="block__media">
           <span class="media media--tall"><img src="media/ff-laser.jpg" alt="A bench test: a pan-tilt rig with a laser aimed at a white board, wired to a microcontroller" loading="lazy" /></span>
@@ -193,14 +190,14 @@
 
       <div class="cols reveal" style="margin-top:clamp(36px,5vw,64px);">
         <div>
-          <p class="lead">The paradox the cutter named is not resolved by Stage 01, and <span class="dim">was never going to be.</span></p>
+          <p class="lead">Where it stands.</p>
         </div>
         <div>
           <ul class="facts">
             <li><span>live</span><span><a class="link" href="https://yvwhy.github.io/fabriform/" target="_blank" rel="noopener">yvwhy.github.io/fabriform ↗</a> — works offline in preset mode if the proxy is asleep</span></li>
             <li><span>built with</span><span>plain HTML, CSS and JavaScript, no build step; a standard-library Python proxy; a multimodal LLM behind it</span></li>
             <li><span>method</span><span>a semi-structured interview with a senior pattern cutter, conducted, transcribed and translated by me from Mandarin</span></li>
-            <li><span>disclosed</span><span>the submission carries a full account of where AI was used in the making — including that the artefact is itself a demonstration of the collaboration it theorises</span></li>
+            <li><span>disclosed</span><span>the submission includes a full account of where AI was used in the making</span></li>
             <li><span>theory</span><span>Sennett, Ingold, Barad, Almond, Tocchetti et al., Korosteleva &amp; Sorkine-Hornung</span></li>
             <li><span>not done</span><span>no user study with designers or cutters. Nothing has been cut from these patterns in fabric</span></li>
           </ul>

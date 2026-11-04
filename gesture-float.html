@@ -36,7 +36,7 @@
     <div class="wrap">
       <p class="kicker reveal">Physical Computing 2 · MA Computational Arts · Goldsmiths · 2026</p>
       <h1 class="hero__statement reveal">Gesture-Float</h1>
-      <p class="lead reveal" style="margin-top:18px; max-width:40ch;">A floating unit steered by <strong>the tilt of a hand</strong>. No handset, no joystick — a board strapped to the forearm streams arm pitch and roll over Wi-Fi, and a helium balloon answers with a servo and a fan.</p>
+      <p class="lead reveal" style="margin-top:18px; max-width:40ch;">Gesture-Float is a helium balloon unit controlled by arm movement. A controller worn on the forearm sends pitch and roll data over Wi-Fi to a second Pico W, which controls a servo and fan. I built it to try out a wearable alternative to a handheld controller.</p>
       <div class="hero__media reveal">
         <span class="media">
           <iframe src="https://player.vimeo.com/video/1176254975?app_id=122963&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Gesture-Float — video"></iframe>
@@ -52,8 +52,7 @@
       <div class="cols">
         <p class="lead reveal" style="max-width:32ch;">What if the controller stopped being <span class="dim">a thing you hold</span> and became something you wear?</p>
         <div class="reveal">
-          <p class="prose">The project asks where the boundary between a body and a machine actually sits. A handheld remote keeps that boundary sharp: you operate a device. Move the interface onto the arm and the relationship shifts — the gesture is the command, and the flying unit reads as an extension of the intent rather than a thing being driven.</p>
-          <p class="prose" style="margin-top:14px;">A balloon turned out to be the right body for this. It is slow, light and slightly unwilling, so the gesture has to be offered rather than issued. Two reference points shaped it: Dennis Hong's work on soft, lightweight mobility, and <em>Buoyancé</em> (Axlab, 2025).</p>
+          <p class="prose">It was shaped by two works, Dennis Hong's buoyant robots in <em>The Lightness of Submission</em> and <em>Buoyancé</em> (Axlab, 2025).</p>
         </div>
       </div>
     </div>
@@ -74,7 +73,7 @@
       <div class="block reveal" style="margin-top:clamp(36px,5vw,64px);">
         <div class="block__body">
           <h3>Two boards, one network, no infrastructure.</h3>
-          <p class="prose">Both ends are Raspberry Pi Pico W boards. The flying one hosts its own access point, so the piece carries its network with it and works in a room with no Wi-Fi at all. Messages go by plain <strong>UDP</strong> rather than a full OSC implementation — with neutral buoyancy this fragile, the cheapest possible protocol was the right one. Less to process, less to power, less delay between a wrist moving and the fan answering.</p>
+          <p class="prose">Both ends are Raspberry Pi Pico W boards. The flying one hosts its own access point, so the piece carries its network with it and works in a room with no Wi-Fi at all. Messages go by plain <strong>UDP</strong> rather than a full OSC implementation, to keep processing light.</p>
           <p class="prose" style="margin-top:14px;">Two numbers do most of the feel. A one-pole low-pass filter on the incoming angles removes the micro-tremor of a human hand, so the servo swings rather than jitters. Thrust is ramped in small steps instead of jumping, because servo and motor firing together draw enough current to brown out the board.</p>
           <div class="specs">
             <div class="spec"><div class="spec__n">2</div><div class="spec__l">Pico W boards</div></div>
@@ -88,9 +87,9 @@
         </div>
         <div class="block__media">
           <span class="media media--tall"><img src="media/gf-worn.jpg" alt="The controller worn on a forearm: a Pico W and a sensor board strapped along the arm, wired together" loading="lazy" /></span>
-          <p class="figcap">the controller, worn — no handset in the picture</p>
+          <p class="figcap">the controller on the forearm</p>
           <span class="media media--contain" style="margin-top:14px; aspect-ratio:754/890;"><img src="media/gf-hand.jpg" alt="The same unit held up: a Pico W beside a small inertial sensor board" loading="lazy" /></span>
-          <p class="figcap">two boards and a battery, that is the whole of it</p>
+          <p class="figcap">the two boards and the battery</p>
         </div>
       </div>
     </div>
@@ -103,7 +102,7 @@
         <div class="block__body">
           <span class="num">02 — the making</span>
           <h3>Twice soldered, because the first one was planned badly.</h3>
-          <p class="prose">On the breadboard the Wi-Fi link worked immediately. The system fell over the moment the motor and servo joined it: one USB connection could not carry that load, and the boards reset under it. Each end got its own 5&nbsp;V battery, which also made the whole thing genuinely wireless rather than nominally so.</p>
+          <p class="prose">On the breadboard the Wi-Fi link worked immediately. The system fell over the moment the motor and servo joined it: one USB connection could not carry that load, and the boards reset under it. Each end got its own 5&nbsp;V battery, which also made both ends wireless.</p>
           <p class="prose" style="margin-top:14px;">Moving to a soldered board went wrong the first time. I had not planned the routes, so connections were unreliable in a way that was hard to diagnose. I stripped it and re-soldered the whole board, this time laying out every wire run before touching the iron. That second board is the one that flies.</p>
           <p class="prose" style="margin-top:14px;"><strong>One constraint you cannot engineer away.</strong> Helium reacts to the room. Ambient temperature changes the gas density, which changes the lift, which changes everything the tuning assumed. Every session starts by re-checking the balance.</p>
         </div>
@@ -131,15 +130,14 @@
       <div class="block reveal">
         <div class="block__body">
           <span class="num">03 — what the tilt gave back</span>
-          <h3>An axis I did not build.</h3>
-          <p class="prose">The system was designed to move the balloon horizontally: the servo aims the fan left or right, the balloon drifts across the room. In testing it started climbing. Angling the servo off horizontal splits the thrust, and the vertical component is enough to lift a neutrally buoyant body.</p>
-          <p class="prose" style="margin-top:14px;">So the piece has a third dimension nobody designed, reachable only by tilting past where the control scheme expected you to stop. It is the most interesting thing in the build, and it arrived by accident — the kind of result you only get from putting the real thing in a real room.</p>
+          <h3>An unplanned vertical movement.</h3>
+          <p class="prose">The system was designed to move the balloon horizontally. The servo aims the fan left or right. During testing, I found that tilting the fan away from the horizontal also made the balloon rise. This was not part of the original control scheme, and I have not yet developed it into a separate vertical control.</p>
         </div>
       </div>
 
       <div style="margin-top:clamp(32px,5vw,56px);" class="reveal">
         <span class="media media--wide"><img src="media/gf-room.jpg" alt="A person standing in a white studio with an arm raised, the balloon unit floating in the air across the room" loading="lazy" /></span>
-        <p class="figcap">an arm on one side of the room, a body of air on the other</p>
+        <p class="figcap">steering the balloon from across the room</p>
       </div>
     </div>
   </section>
@@ -151,11 +149,10 @@
       <div class="cols">
         <div class="reveal">
           <p class="lead">It flies, it answers the hand, and it does both <span class="dim">untethered</span>. Everything past that is still prototype.</p>
-          <p class="prose" style="margin-top:20px;">Reading it against the recent work on soft floating robots is useful: gesture control there is usually done with external sensing — cameras or radio tracking watching from outside, sometimes with a human quietly operating off-stage. Here the sensing is first-person and worn. That is a small cell in someone else's taxonomy, and this is one prototype rather than a study, but it is the part worth developing.</p>
         </div>
         <div class="reveal">
           <ul class="facts">
-            <li><span>works</span><span>untethered two-board link, smoothed gesture control, stable horizontal flight, and an unplanned vertical axis</span></li>
+            <li><span>works</span><span>untethered two-board link, smoothed gesture control, controllable horizontal flight, and an unplanned vertical axis</span></li>
             <li><span>bulky</span><span>the arm unit is still prototyping hardware. A custom board would make it wearable rather than strapped on</span></li>
             <li><span>power</span><span>servo and fan together still spike the current. Better regulation is the next fix</span></li>
             <li><span>axis</span><span>vertical movement is a side effect, not a control. It needs its own mechanism to be usable</span></li>

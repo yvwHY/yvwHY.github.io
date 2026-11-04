@@ -36,7 +36,7 @@
     <div class="wrap">
       <p class="kicker reveal">Physical Computing 1 · MA Computational Arts · Goldsmiths · 2025</p>
       <h1 class="hero__statement reveal">The Bonnet</h1>
-      <p class="lead reveal" style="margin-top:18px; max-width:40ch;">A headpiece that <strong>veils your face when it sees a camera watching</strong>. A custom-trained model looks for CCTV; when it finds one, a servo lowers a fabric blind over the face.</p>
+      <p class="lead reveal" style="margin-top:18px; max-width:40ch;">The Bonnet is a headpiece that lowers a fabric veil when a computer vision model detects a CCTV camera. I trained a YOLOv8 model on a labelled CCTV dataset and connected the detection system to an Arduino-controlled servo.</p>
       <div class="hero__media reveal">
         <span class="media">
           <iframe src="https://player.vimeo.com/video/1144358503?app_id=122963&amp;dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="The Bonnet — video"></iframe>
@@ -52,12 +52,11 @@
       <div class="block reveal">
         <div class="block__body">
           <p class="lead" style="max-width:30ch;">Facing the reality of ubiquitous surveillance, I asked <span class="dim">how we might protect our biometric data through what we wear.</span></p>
-          <p class="prose" style="margin-top:22px;">The piece responds to the condition of the <em>algorithmic gaze</em> — where the human face has stopped being a biological feature and become a trackable data point. In public space, privacy is no longer the default state. It has to be actively defended.</p>
-          <p class="prose" style="margin-top:14px;">I come to this from fashion. I have always wanted to push garments past utility, back to the oldest purpose of clothing: protection. From the weather, from contact — and now from an unwanted gaze.</p>
+          <p class="prose" style="margin-top:22px;">I come to this from fashion, and from clothing as protection.</p>
         </div>
         <div class="block__media">
           <span class="media media--contain" style="aspect-ratio:1400/1244; background:#fff;"><img src="media/tb-concept.jpg" alt="Pencil drawing of a figure wearing the bonnet in profile, the hooded shape shading the face, set against dense hatching" loading="lazy" /></span>
-          <p class="figcap">the first drawing — before any of it could detect anything</p>
+          <p class="figcap">the first sketch</p>
         </div>
       </div>
     </div>
@@ -69,9 +68,9 @@
       <div class="block reveal">
         <div class="block__body">
           <span class="num">01 — the inversion</span>
-          <h3>It uses the oppressor's tools to fight the oppression.</h3>
-          <p class="prose">The silhouette is borrowed twice over: from the 19th-century <strong>poke bonnet</strong> of Amish modesty, and from the <strong>wings</strong> of <em>The Handmaid's Tale</em>. Both were designed to narrow the wearer's field of view and enforce submission.</p>
-          <p class="prose" style="margin-top:14px;">The Bonnet turns that logic inside out. It leaves your vision alone and blocks the world's view of you instead — computer vision, the instrument of the watching, repurposed as the trigger for hiding. The bonnet becomes a tool of voluntary anonymity rather than imposed modesty.</p>
+          <h3>The silhouette.</h3>
+          <p class="prose">The silhouette draws on the 19th-century <strong>poke bonnet</strong> and the <strong>wings</strong> in <em>The Handmaid's Tale</em>. Both limit what the wearer can see to the side.</p>
+          <p class="prose" style="margin-top:14px;">Here the wearer's view stays open, and the veil blocks the camera's view of the face. Computer vision is used as the trigger for hiding.</p>
           <div class="tag-row">
             <span class="tag">YOLOv8</span><span class="tag">Roboflow</span><span class="tag">Arduino</span><span class="tag">MG996R servo</span><span class="tag">Roman blind</span>
           </div>
@@ -87,7 +86,7 @@
           <span class="media"><img src="media/tb-bench-up.jpg" alt="The bonnet on the workbench with the hood tipped back and the veil wound up out of the way, the face clear" loading="lazy" /></span>
           <span class="media"><img src="media/tb-bench-down.jpg" alt="The same view a moment later: the veil has been let down and hangs in front of the face as a translucent curtain" loading="lazy" /></span>
         </div>
-        <p class="figcap">the same bench, seconds apart — hood tipped back to show the veil wound up (left), and the veil let down in front of the face (right). That is the whole interaction</p>
+        <p class="figcap">the same bench, seconds apart — hood tipped back to show the veil wound up (left), and the veil let down in front of the face (right)</p>
       </div>
 
     </div>
@@ -118,7 +117,7 @@
 
       <div style="margin-top:clamp(28px,4vw,44px);" class="reveal">
         <span class="media media--contain" style="aspect-ratio:1400/788;"><img src="media/tb-ui.jpg" alt="Two screen states side by side: SAFE, no CCTV detected, cover up; and HIDDEN, a CCTV detected in the camera view with a red box, cover down" loading="lazy" /></span>
-        <p class="figcap">the only two states the system can be in — and the red box that decides which</p>
+        <p class="figcap">the two states, SAFE and HIDDEN</p>
       </div>
     </div>
   </section>
@@ -129,9 +128,9 @@
       <div class="block reveal">
         <div class="block__body">
           <span class="num">03 — the making</span>
-          <h3>The first mechanism did not survive contact with a head.</h3>
-          <p class="prose">The piece was going to inflate. I wanted an organic, breathing defence — airtight bladders swelling to close the opening. Testing killed it: getting bladders to seal reliably inside a head-worn garment turned into its own construction problem, and it was pulling the work away from the thing that actually mattered, which is how fast the gaze gets blocked.</p>
-          <p class="prose" style="margin-top:14px;">So I pivoted to a winch. A 360° continuous-rotation servo (MG996R) winds a soft veil up and down like a <strong>Roman blind</strong> — a textile mechanism, not a pneumatic one. That let the remaining time go into the fabric: it has to be soft enough to gather, and weighted at the hem so it falls instead of catching.</p>
+          <h3>The first mechanism was inflatable, and I dropped it.</h3>
+          <p class="prose">I first planned airtight bladders that would inflate to close the opening. Getting them to seal reliably inside a head-worn garment turned into its own construction problem, so I stopped.</p>
+          <p class="prose" style="margin-top:14px;">So I pivoted to a winch. A 360° continuous-rotation servo (MG996R) winds a soft veil up and down like a <strong>Roman blind</strong>. That let the remaining time go into the fabric: it has to be soft enough to gather, and weighted at the hem so it falls instead of catching.</p>
           <p class="prose" style="margin-top:14px;"><strong>Order of work.</strong> Software first. I got the detection pipeline working before touching the physical build, so that when the mechanism changed, the sensing did not have to.</p>
         </div>
         <div class="block__media">
@@ -159,8 +158,7 @@
       <div class="section-head reveal"><h2>04 — where it stands</h2><span class="kicker">what works, what doesn't</span></div>
       <div class="cols">
         <div class="reveal">
-          <p class="lead">It tests whether a wearable can <span class="dim">actively defend</span> biometric data rather than only collect it — a physical firewall against the algorithmic gaze.</p>
-          <p class="prose" style="margin-top:20px;">It is also, honestly, a tethered object. The cables that make the detection possible are the same cables that keep it from being worn down a street, which is the only place the argument would really be tested.</p>
+          <p class="lead">The prototype currently runs from a laptop over USB. <span class="dim">It demonstrates the detection and veil mechanism, but I have not tested how effectively it prevents facial recognition.</span></p>
         </div>
         <div class="reveal">
           <ul class="facts">
